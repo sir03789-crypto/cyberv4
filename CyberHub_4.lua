@@ -146,7 +146,7 @@ content.Parent = main
 
 local button1 = Instance.new("TextButton")
 button1.Name = "Sandevistan"
-button1.Text = "скрипт 1"
+button1.Text = "Script 1"
 button1.Font = Enum.Font.GothamBold
 button1.TextSize = 16
 button1.TextColor3 = Color3.new(1, 1, 1)
@@ -163,7 +163,7 @@ local BTN_ON_COLOR = Color3.new(0, 0, 0)
 
 local button2 = Instance.new("TextButton")
 button2.Name = "Da hood"
-button2.Text = "скрипт 2"
+button2.Text = "Script 2"
 button2.Font = Enum.Font.GothamBold
 button2.TextSize = 16
 button2.TextColor3 = Color3.new(1, 1, 1)
@@ -199,7 +199,7 @@ local Players,UIS,RS,TS,HS=game:GetService("Players"),game:GetService("UserInput
 -- (убрано) ожидание game.Loaded: в тяжёлых играх оно висит вечно
 do local t0=os.clock() while not Players.LocalPlayer and os.clock()-t0<30 do task.wait() end end
 local LP=Players.LocalPlayer
-if not LP then pcall(warn,"[YuriPanel] Нет LocalPlayer: скрипт должен быть LocalScript!") sup.closed=true sup.dead=true G.YuriPanelOn=nil return end
+if not LP then pcall(warn,"[YuriPanel] No LocalPlayer: this must be a LocalScript!") sup.closed=true sup.dead=true G.YuriPanelOn=nil return end
 local function LOG(...) pcall(warn,"[YuriPanel]",...) end
 local FILE="YuriPanel.json"
 local S={scale=100,trans=1,text={235,220,255},panel={44,30,68}}
@@ -212,8 +212,8 @@ local function C3(t) return Color3.fromRGB(t[1],t[2],t[3]) end
 local function RGB(r,g,b) return Color3.fromRGB(r,g,b) end
 -- ===== Y: новые функции (язык, качество, принудительное надевание) =====
 local Y={dirty=true,o=setmetatable({},{__mode="k"})}
-if type(S.q)~="number" then S.q=2 end S.lang=S.lang=="en" and "en" or "ru" S.q=math.clamp(math.floor(tonumber(S.q) or 2),1,3)
-local D={{"Сначала выбери игрока на первой странице.","Select a player on the first page first."},{"ID вещи","Item ID"},{"Аватар","Avatar"},{"Аксессуары","Accessories"},{"В наборе нечего надеть","Nothing to equip in this bundle"},{"Волосы","Hair"},{"Голова","Head"},{"Головной убор","Hat"},{"Готово ✓","Done ✓"},{"Готово","Done"},{"Игрок","Player"},{"Куртка","Jacket"},{"Левая нога","Left leg"},{"Левая рука","Left arm"},{"Левый ботинок","Left shoe"},{"Лица","Faces"},{"Лицо","Face"},{"На лицо","Face accessory"},{"Набор не загрузился: ","Bundle failed to load: "},{"Набор: убери его части по отдельности","Bundle: remove its parts one by one"},{"Набор","Bundle"},{"Наборы","Bundles"},{"Надето (на R6 слойная одежда криво)","Equipped (layered clothing looks off on R6)"},{"Надето ✓ (способ ","Equipped ✓ (method "},{"Надето: ","Equipped: "},{"Надето","Equipped"},{"Надеть","Equip"},{"Не применилось (игра может блокировать)","Not applied (the game may block it)"},{"Неверный ID/ссылка или тип не поддерживается","Invalid ID/link or unsupported type"},{"Неверный ID","Invalid ID"},{"Нечего сбрасывать","Nothing to reset"},{"Ник или дисплей (первые символы)","Name or display name (first letters)"},{"Обновить","Refresh"},{"Обновлено ✓","Updated ✓"},{"Обновляю…","Updating…"},{"Одежда","Clothes"},{"Ошибка сброса","Reset error"},{"Ошибка: ","Error: "},{"Палитра","Palette"},{"Панель","Panel"},{"Персонаж ещё не появился","Character hasn't spawned yet"},{"Плечи","Shoulders"},{"Подожди секунду…","Wait a second…"},{"Пока пусто: введи ID и нажми «Сохранить»","Empty: enter an ID and press \"Save\""},{"Пояс","Waist"},{"Правая нога","Right leg"},{"Правая рука","Right arm"},{"Правый ботинок","Right shoe"},{"Прозрачность","Transparency"},{"Размер скрипта","Script size"},{"Рефреш","Refresh"},{"Рубашка","Shirt"},{"Сброс","Reset"},{"Сброшено","Reset done"},{"Свитер","Sweater"},{"Слойная одежда","Layered clothing"},{"Слойная рубашка","Layered shirt"},{"Слойная футболка","Layered T-shirt"},{"Слойные штаны","Layered pants"},{"Сохранено ✓","Saved ✓"},{"Сохранить","Save"},{"Сохранённое","Saved"},{"Спереди","Front"},{"Спина","Back"},{"Текст","Text"},{"Торс","Torso"},{"У игрока нет персонажа","Player has no character"},{"Убрано ✓","Removed ✓"},{"Убрать","Remove"},{"Уже сохранено","Already saved"},{"Футболка","T-shirt"},{"Цвет","Color"},{"Части тела","Body parts"},{"Шея","Neck"},{"Шорты","Shorts"},{"Штаны","Pants"},{"Юбка/платье","Skirt/dress"},{"⚙ Настройки ⚙","⚙ Settings ⚙"},{"Язык","Language"},{"Качество: ","Quality: "},{"Низкое","Low"},{"Среднее","Medium"},{"Высокое","High"},{"Игрок не найден","Player not found"},{"Толщина частей тела","Body part thickness"},{"Размер","Size"},{"Всё","All"}}
+if type(S.q)~="number" then S.q=2 end S.lang=S.lang=="ru" and "ru" or "en" S.q=math.clamp(math.floor(tonumber(S.q) or 2),1,3)
+local D={{"Не удалось определить тип вещи","Could not determine the item type"},{"Сначала выбери игрока на первой странице.","Select a player on the first page first."},{"ID вещи","Item ID"},{"Аватар","Avatar"},{"Аксессуары","Accessories"},{"В наборе нечего надеть","Nothing to equip in this bundle"},{"Волосы","Hair"},{"Голова","Head"},{"Головной убор","Hat"},{"Готово ✓","Done ✓"},{"Готово","Done"},{"Игрок","Player"},{"Куртка","Jacket"},{"Левая нога","Left leg"},{"Левая рука","Left arm"},{"Левый ботинок","Left shoe"},{"Лица","Faces"},{"Лицо","Face"},{"На лицо","Face accessory"},{"Набор не загрузился: ","Bundle failed to load: "},{"Набор: убери его части по отдельности","Bundle: remove its parts one by one"},{"Набор","Bundle"},{"Наборы","Bundles"},{"Надето (на R6 слойная одежда криво)","Equipped (layered clothing looks off on R6)"},{"Надето ✓ (способ ","Equipped ✓ (method "},{"Надето: ","Equipped: "},{"Надето","Equipped"},{"Надеть","Equip"},{"Не применилось (игра может блокировать)","Not applied (the game may block it)"},{"Неверный ID/ссылка или тип не поддерживается","Invalid ID/link or unsupported type"},{"Неверный ID","Invalid ID"},{"Нечего сбрасывать","Nothing to reset"},{"Ник или дисплей (первые символы)","Name or display name (first letters)"},{"Обновить","Refresh"},{"Обновлено ✓","Updated ✓"},{"Обновляю…","Updating…"},{"Одежда","Clothes"},{"Ошибка сброса","Reset error"},{"Ошибка: ","Error: "},{"Палитра","Palette"},{"Панель","Panel"},{"Персонаж ещё не появился","Character hasn't spawned yet"},{"Плечи","Shoulders"},{"Подожди секунду…","Wait a second…"},{"Пока пусто: введи ID и нажми «Сохранить»","Empty: enter an ID and press \"Save\""},{"Пояс","Waist"},{"Правая нога","Right leg"},{"Правая рука","Right arm"},{"Правый ботинок","Right shoe"},{"Прозрачность","Transparency"},{"Размер скрипта","Script size"},{"Рефреш","Refresh"},{"Рубашка","Shirt"},{"Сброс","Reset"},{"Сброшено","Reset done"},{"Свитер","Sweater"},{"Слойная одежда","Layered clothing"},{"Слойная рубашка","Layered shirt"},{"Слойная футболка","Layered T-shirt"},{"Слойные штаны","Layered pants"},{"Сохранено ✓","Saved ✓"},{"Сохранить","Save"},{"Сохранённое","Saved"},{"Спереди","Front"},{"Спина","Back"},{"Текст","Text"},{"Торс","Torso"},{"У игрока нет персонажа","Player has no character"},{"Убрано ✓","Removed ✓"},{"Убрать","Remove"},{"Уже сохранено","Already saved"},{"Футболка","T-shirt"},{"Цвет","Color"},{"Части тела","Body parts"},{"Шея","Neck"},{"Шорты","Shorts"},{"Штаны","Pants"},{"Юбка/платье","Skirt/dress"},{"⚙ Настройки ⚙","⚙ Settings ⚙"},{"Язык","Language"},{"Качество: ","Quality: "},{"Низкое","Low"},{"Среднее","Medium"},{"Высокое","High"},{"Игрок не найден","Player not found"},{"Толщина частей тела","Body part thickness"},{"Размер","Size"},{"Всё","All"}}
 table.sort(D,function(a,b) return #a[1]>#b[1] end)
 local function esc(s) return (s:gsub("%p","%%%0")) end
 Y.T=function(s) if S.lang~="en" then return s end for _,p in ipairs(D) do if s:find(p[1],1,true) then s=s:gsub(esc(p[1]),(p[2]:gsub("%%","%%%%"))) end end return s end
@@ -246,7 +246,7 @@ local function mount()
 	if pg then pcall(function() gui.Parent=pg end) end
 end
 mount()
-LOG("GUI создан, родитель:",gui.Parent and gui.Parent:GetFullName() or "нет")
+LOG("GUI created, parent:",gui.Parent and gui.Parent:GetFullName() or "none")
 
 
 
@@ -1246,18 +1246,18 @@ conn=RS.RenderStepped:Connect(function(dt)
 	acc+=dt if acc>.3 then acc=0 upd() Y.sweep() end
 	end) if not okf then LOG(ef) end
 end)
-LOG("загружено")
+LOG("loaded")
 end
 -- запуск один раз, без автоперезапуска
 local sup={}
 local ok,err=xpcall(BUILD,function(e) return tostring(e).."\n"..tostring(debug.traceback()) end,sup)
-if not ok then G.YuriPanelOn=nil pcall(warn,"[YuriPanel] ОШИБКА: "..tostring(err)) SHOW("YuriPanel error:\n"..tostring(err):sub(1,700),60,true) end
+if not ok then G.YuriPanelOn=nil pcall(warn,"[YuriPanel] ERROR: "..tostring(err)) SHOW("YuriPanel error:\n"..tostring(err):sub(1,700),60,true) end
 
 end
 
 local button3 = Instance.new("TextButton")
 button3.Name = "Script3"
-button3.Text = "скрипт 3"
+button3.Text = "Script 3"
 button3.Font = Enum.Font.GothamBold
 button3.TextSize = 16
 button3.TextColor3 = Color3.new(1, 1, 1)
@@ -1488,7 +1488,7 @@ local function dhToggleTeleport()
 		return
 	end
 	if not dhTargetName then
-		dhNotify("Сначала выбери цель кнопкой 1")
+		dhNotify("Pick a target with button 1 first")
 		return
 	end
 	dhOffset = dhRandomOffset()
@@ -1511,7 +1511,7 @@ local function dhToggleSelect()
 	end
 	local name = dhPickTarget()
 	if not name then
-		dhNotify("Нет игроков на экране")
+		dhNotify("No players on screen")
 		return
 	end
 	dhTargetName = name
@@ -2074,14 +2074,14 @@ do
 		setOverlay(silentOn)
 		if silentOn then
 			if installHooks() then
-				dhNotify("silent aim включён")
+				dhNotify("silent aim on")
 			else
-				dhNotify("silent aim включён, но этот executor не умеет hookmetamethod: цель доступна в атрибутах игрока SandevistanAimPos / SandevistanAimTarget (для скрипта оружия твоей игры)")
+				dhNotify("silent aim on, but this executor has no hookmetamethod: the target is available in the player attributes SandevistanAimPos / SandevistanAimTarget (for your game's weapon script)")
 			end
 		else
 			S.part = nil
 			clearAimAttrs()
-			dhNotify("silent aim выключен")
+			dhNotify("silent aim off")
 		end
 	end
 
@@ -2242,7 +2242,7 @@ do
 	end
 end
 if not player then
-	warn("[Sandevistan] LocalPlayer = nil: нужен LocalScript, а не Script")
+	warn("[Sandevistan] LocalPlayer = nil: a LocalScript is required, not a Script")
 	return
 end
 
@@ -2305,6 +2305,8 @@ local C = {
 	-- камлок (красная кнопка)
 	CamSmooth = 20,    -- плавность: больше = быстрее наводится (без предикта, без задержки)
 	CamPart = "Head",  -- куда наводится камера
+	SilentHold = 0.4,   -- сек после нажатия/тапа, пока подмена прицела активна
+	SilentWallCheck = true, -- silent aim не целится в игроков за стенами (луч от камеры до головы упирается в препятствие)
 
 	-- режим 3: флинг (синяя кнопка) — без тряски, при касании игрока отправляет его за карту
 	FlingForce = 1200, -- горизонтальная скорость, придаваемая жертве (studs/s)
@@ -2403,12 +2405,28 @@ local function track(c)
 end
 
 local multiOn = false
-local gui, button, stroke, flashFrame, button2, stroke2, button3, stroke3, button4, stroke4, button5, stroke5, button6, stroke6, button9, stroke9, button10, stroke10
+local gui, button, stroke, flashFrame, button2, stroke2, button3, stroke3, button4, stroke4, button5, stroke5, button6, stroke6, button7, stroke7, button9, stroke9, button10, stroke10
 local hubBtn, hubStroke, panelOpen = nil, nil, false
 local panels = {} -- обе части панели (список Frame)
 local camlockOn, stopCamlock = false, nil
-local stopInvis, toggleInvis, toggleEsp, stopEsp, toggleMulti, stopMulti
+local stopInvis, toggleInvis, toggleSilent, toggleEsp, stopEsp, toggleMulti, stopMulti
 local espOn = false
+local silentOn = false
+local ringGui
+-- общее состояние silent aim (хуки ставятся один раз за сессию и читают только его)
+local SA_BIND = "SandevistanSilentUpdate"
+local S
+do
+	local env = (getgenv and getgenv()) or _G
+	S = env.__SandSilentHub -- отдельный ключ: не пересекается с silent aim из кнопки «Script 2»
+	if not S then
+		S = { on = false, held = {}, shotUntil = 0 }
+		env.__SandSilentHub = S
+	end
+	if S.cleanup then pcall(S.cleanup) end
+	S.on, S.part, S.pos, S.cf = false, nil, nil, nil
+	S.held, S.shotUntil = {}, 0
+end
 local multi = { applied = Vector3.zero, char = nil, mode = 3 } -- мультипликация: смещение тела, добавленное на этот кадр
 local multiRemove -- мгновенно убирает смещение мультипликации
 local invis = { on = false, applied = Vector3.zero, char = nil, binds = {}, conns = {}, lastWind = 0, lastScreen = 0 }
@@ -2431,6 +2449,13 @@ local function kill()
 	if stopInvis then pcall(stopInvis, true) end
 	if stopEsp then pcall(stopEsp, true) end
 	if stopMulti then pcall(stopMulti, true) end
+	silentOn = false
+	S.on, S.part = false, nil
+	pcall(function() RunService:UnbindFromRenderStep(SA_BIND) end)
+	pcall(function()
+		player:SetAttribute("SandevistanAimPos", nil)
+		player:SetAttribute("SandevistanAimTarget", nil)
+	end)
 	for _, c in ipairs(conns) do
 		pcall(function() c:Disconnect() end)
 	end
@@ -2497,7 +2522,7 @@ local ROW_ST_ON = Color3.new(0, 0, 0)
 -- ⚡ подсвечивается, если что-то включено
 local function refreshHub()
 	if not hubBtn then return end
-	local any = active or camlockOn or invis.on or espOn
+	local any = active or camlockOn or invis.on or silentOn or espOn
 	hubBtn.TextColor3 = any and ST_ON or TXT_OFF
 	if hubStroke then hubStroke.Color = any and ST_ON or ST_OFF end
 end
@@ -2537,13 +2562,13 @@ local function tryActivate(mode)
 	if multiRemove then pcall(multiRemove) end
 	safeHold.untilT = 0 -- новая активация: страж не должен мешать движению
 	if not activate then
-		notify("скрипт загружен не полностью")
+		notify("script not fully loaded")
 		return
 	end
 	local ok, err = pcall(activate, mode or 1)
 	if not ok then
 		warn("[Sandevistan] " .. tostring(err))
-		notify("ошибка: " .. tostring(err))
+		notify("error: " .. tostring(err))
 	end
 end
 
@@ -2580,7 +2605,7 @@ end
 -- таскаются за верхнюю полоску или за фон между кнопками
 local panelPos = {} -- [номер части] = Vector2 (пиксели); при первом открытии ставятся рядом с хабом
 local function panelW()
-	return math.max(210, math.floor(screenSize().X - PANEL_MARGIN * 2)) -- 10 кнопок в ряд, все одного размера
+	return math.max(210, math.floor(screenSize().X - PANEL_MARGIN * 2)) -- 11 кнопок в ряд, все одного размера
 end
 local function clampPanel(p)
 	local sc = screenSize()
@@ -2933,6 +2958,10 @@ local function updateEspBtn()
 	paintRow(button9, stroke9, espOn)
 end
 
+local function updateSilentBtn()
+	paintRow(button7, stroke7, silentOn)
+end
+
 local function updateMultiBtn()
 	paintRow(button10, stroke10, multiOn and multi.mode == 3)
 	paintRow(multi.b5, multi.s5, multiOn and multi.mode == 5)
@@ -2980,7 +3009,7 @@ local function startCamlock()
 	if not cam then return end
 	local t = pickTarget(cam)
 	if not t then
-		notify("камлок: нет игроков на экране")
+		notify("cam lock: no players on screen")
 		return
 	end
 	camTarget = t
@@ -3180,7 +3209,7 @@ local function buildUI(preferHidden)
 		pad.PaddingLeft, pad.PaddingRight = UDim.new(0, 5), UDim.new(0, 5)
 		pad.Parent = content
 		local grid = Instance.new("UIGridLayout")
-		grid.CellSize = UDim2.new(1 / 10, -4, 1, 0) -- 10 кнопок в один ряд на всю ширину панели
+		grid.CellSize = UDim2.new(1 / 11, -4, 1, 0) -- 11 кнопок в один ряд на всю ширину панели
 		grid.CellPadding = UDim2.fromOffset(4, 0)
 		grid.FillDirection = Enum.FillDirection.Horizontal
 		grid.SortOrder = Enum.SortOrder.LayoutOrder
@@ -3254,20 +3283,22 @@ local function buildUI(preferHidden)
 
 	-- одна цельная панель: все 8 кнопок в один ряд
 	local row = mkPanel(1, "Panel")
-	button, stroke = mkRow(row, "SandevistanButton", "Дрыг", 1, function() tryActivate(1) end)
-	button2, stroke2 = mkRow(row, "SandevistanButton2", "Под землю", 2, function() tryActivate(2) end)
-	button4, stroke4 = mkRow(row, "SandevistanFling", "Бешенство", 3, function() tryActivate(3) end)
-	button5, stroke5 = mkRow(row, "SandevistanOrbit", "Кружение", 4, function() tryActivate(4) end)
-	button3, stroke3 = mkRow(row, "SandevistanCamlock", "Камлок", 5, function() toggleCamlock() end)
-	button6, stroke6 = mkRow(row, "SandevistanInvis", "Невидимость", 6, function() if toggleInvis then toggleInvis() end end)
-	button9, stroke9 = mkRow(row, "SandevistanESP", "Подсветка", 8, function() if toggleEsp then toggleEsp() end end)
-	button10, stroke10 = mkRow(row, "SandevistanMulti", "Мультипликация", 9, function() if toggleMulti then toggleMulti(3) end end)
-	multi.b5, multi.s5 = mkRow(row, "SandevistanMulti5", "Мульт ×5", 10, function() if toggleMulti then toggleMulti(5) end end)
-	multi.b8, multi.s8 = mkRow(row, "SandevistanMulti8", "Полукруг ×8", 11, function() if toggleMulti then toggleMulti(8) end end)
+	button, stroke = mkRow(row, "SandevistanButton", "Shake", 1, function() tryActivate(1) end)
+	button2, stroke2 = mkRow(row, "SandevistanButton2", "Underground", 2, function() tryActivate(2) end)
+	button4, stroke4 = mkRow(row, "SandevistanFling", "Rage", 3, function() tryActivate(3) end)
+	button5, stroke5 = mkRow(row, "SandevistanOrbit", "Orbit", 4, function() tryActivate(4) end)
+	button3, stroke3 = mkRow(row, "SandevistanCamlock", "Cam Lock", 5, function() toggleCamlock() end)
+	button6, stroke6 = mkRow(row, "SandevistanInvis", "Invisible", 6, function() if toggleInvis then toggleInvis() end end)
+	button7, stroke7 = mkRow(row, "SandevistanSilentAim", "Silent aim", 7, function() if toggleSilent then toggleSilent() end end)
+	button9, stroke9 = mkRow(row, "SandevistanESP", "ESP", 8, function() if toggleEsp then toggleEsp() end end)
+	button10, stroke10 = mkRow(row, "SandevistanMulti", "Multiply", 9, function() if toggleMulti then toggleMulti(3) end end)
+	multi.b5, multi.s5 = mkRow(row, "SandevistanMulti5", "Multiply ×5", 10, function() if toggleMulti then toggleMulti(5) end end)
+	multi.b8, multi.s8 = mkRow(row, "SandevistanMulti8", "Semicircle ×8", 11, function() if toggleMulti then toggleMulti(8) end end)
 	applyPanelTint()
 	setActive(active)
 	updateCamBtn()
 	updateInvisBtn()
+	updateSilentBtn()
 	updateEspBtn()
 	updateMultiBtn()
 	refreshHub()
@@ -3359,6 +3390,8 @@ track(UIS.InputBegan:Connect(function(i)
 		if not UIS:GetFocusedTextBox() then tryActivate(4) end
 	elseif i.KeyCode == Enum.KeyCode.K or i.KeyCode == Enum.KeyCode.X then
 		if not UIS:GetFocusedTextBox() and toggleInvis then toggleInvis() end
+	elseif i.KeyCode == Enum.KeyCode.L or i.KeyCode == Enum.KeyCode.Z then
+		if not UIS:GetFocusedTextBox() and toggleSilent then toggleSilent() end
 	elseif i.KeyCode == Enum.KeyCode.T or i.KeyCode == Enum.KeyCode.O then
 		if not UIS:GetFocusedTextBox() and toggleEsp then toggleEsp() end
 	elseif i.KeyCode == Enum.KeyCode.Y or i.KeyCode == Enum.KeyCode.P then
@@ -3375,7 +3408,7 @@ do
 	killOld()
 	local ok, res = pcall(buildUI, false)
 	if not ok then
-		warn("[Sandevistan] ошибка интерфейса: " .. tostring(res))
+		warn("[Sandevistan] interface error: " .. tostring(res))
 	end
 	print("[Sandevistan] UI parent: " .. tostring(ok and res or nil))
 end
@@ -3396,7 +3429,7 @@ task.spawn(function()
 		else
 			fails += 1
 			local ok, err = pcall(buildUI, fails >= 2)
-			if not ok then warn("[Sandevistan] пересоздание UI: " .. tostring(err)) end
+			if not ok then warn("[Sandevistan] rebuilding UI: " .. tostring(err)) end
 		end
 	end
 end)
@@ -3844,7 +3877,7 @@ activate = function(mode)
 	if os.clock() < cooldownUntil then return end
 	local char = getChar()
 	if not char then
-		notify("персонаж не найден")
+		notify("character not found")
 		return
 	end
 	local hum = char:FindFirstChildWhichIsA("Humanoid", true)
@@ -3852,7 +3885,7 @@ activate = function(mode)
 	local root = getRoot(char, hum)
 	local cam = Workspace.CurrentCamera
 	if not root or not cam then
-		notify("нет корневой части персонажа или камеры")
+		notify("no character root part or camera")
 		return
 	end
 
@@ -3865,7 +3898,7 @@ activate = function(mode)
 			orbitTarget = pickTarget(cam)
 		end
 		if not orbitTarget then
-			notify("режим 4: нет игрока на экране")
+			notify("orbit: no player on screen")
 			return
 		end
 	end
@@ -5549,7 +5582,7 @@ toggleInvis = function()
 	local hum = char and char:FindFirstChildWhichIsA("Humanoid", true)
 	local root = char and getRoot(char, hum)
 	if not char or not root or (hum and hum.Health <= 0) then
-		notify("невидимость: персонаж не найден")
+		notify("invisible: character not found")
 		return
 	end
 	invis.on, invis.char, invisHum = true, char, hum
@@ -5570,7 +5603,7 @@ toggleInvis = function()
 	end)
 	if not ok then
 		stopInvis(true)
-		notify("невидимость: не удалось запустить")
+		notify("invisible: failed to start")
 		return
 	end
 	table.insert(invis.conns, RunService.Stepped:Connect(invisRemove))
@@ -5639,7 +5672,7 @@ do
 		if esp.gui then pcall(function() esp.gui:Destroy() end) end
 		esp.gui, esp.folder, esp.hl = nil, nil, {}
 		updateEspBtn()
-		if was and not quiet then notify("подсветка игроков выключена") end
+		if was and not quiet then notify("ESP off") end
 	end
 
 	local function startEsp()
@@ -5654,7 +5687,7 @@ do
 		end
 		if not mounted then
 			g:Destroy()
-			notify("подсветка: не удалось создать интерфейс")
+			notify("ESP: failed to create interface")
 			return
 		end
 		esp.gui = g
@@ -5679,7 +5712,7 @@ do
 			end
 		end)
 		updateEspBtn()
-		notify("подсветка игроков включена")
+		notify("ESP on")
 	end
 
 	toggleEsp = function()
@@ -5772,7 +5805,7 @@ do
 		pcall(function() RunService:UnbindFromRenderStep("SandevistanMultiB") end)
 		pcall(multiRemove)
 		updateMultiBtn()
-		if was and not quiet then notify("мультипликация выключена") end
+		if was and not quiet then notify("multiply off") end
 	end
 
 	local function startMulti(mode)
@@ -5784,7 +5817,7 @@ do
 		-- после физики: добавить смещение (уходит в сеть)
 		table.insert(mu.conns, RunService.Heartbeat:Connect(function()
 			local ok, err = pcall(apply, "phH")
-			if not ok then warn("[Sandevistan] мультипликация: " .. tostring(err)) end
+			if not ok then warn("[Sandevistan] multiply: " .. tostring(err)) end
 		end))
 		-- начало кадра: камера и движение видят настоящее положение
 		pcall(function()
@@ -5796,9 +5829,9 @@ do
 		end)
 		updateMultiBtn()
 		if multi.mode == 8 then
-			notify("мультипликация включена: 8 копий в полукруге, радиус " .. tostring(C.MultiSemiRadius) .. " studs")
+			notify("multiply on: 8 copies in a semicircle, radius " .. tostring(C.MultiSemiRadius) .. " studs")
 		else
-			notify("мультипликация включена: " .. tostring(multi.mode) .. " тел, дистанция " .. tostring(C.MultiDist) .. " studs")
+			notify("multiply on: " .. tostring(multi.mode) .. " bodies, distance " .. tostring(C.MultiDist) .. " studs")
 		end
 	end
 
@@ -5815,11 +5848,521 @@ do
 			multi.mode = mode
 			mu.phR, mu.phH = 0, 0
 			updateMultiBtn()
-			notify(mode == 8 and "мультипликация: 8 копий в полукруге" or ("мультипликация: " .. tostring(mode) .. " тел"))
+			notify(mode == 8 and "multiply: 8 copies in a semicircle" or ("multiply: " .. tostring(mode) .. " bodies"))
 		else
 			startMulti(mode)
 		end
 	end
+end
+
+-- ===== silent aim (кнопка 7) =====
+-- Круга и ограничения по радиусу нет: цель = ближайший к центру экрана видимый игрок. Чёрная линия = куда целится. Камера НЕ двигается.
+-- Все вычисления делаются раз в кадр (saUpdate), ВНЕ хуков; хуки только отдают готовые значения.
+do
+	local line, dot, glitchFolder
+	local lastSilentTap = 0
+
+	local function clearAimAttrs()
+		pcall(function()
+			player:SetAttribute("SandevistanAimPos", nil)
+			player:SetAttribute("SandevistanAimTarget", nil)
+		end)
+	end
+
+	local function saTarget(plr)
+		local ch = plr.Character
+		if not ch then return nil end
+		local h = ch:FindFirstChildOfClass("Humanoid")
+		if not h or h.Health <= 0 then return nil end
+		local part = ch:FindFirstChild(C.CamPart) or ch:FindFirstChild("HumanoidRootPart")
+		if part and part:IsA("BasePart") then return part end
+		return nil
+	end
+
+	-- wallcheck: луч от камеры до цели; игроки (все персонажи) лучом игнорируются,
+	-- блокируют только карта/стены/объекты (прозрачные без коллизии не мешают)
+	local wallParams = RaycastParams.new()
+	wallParams.FilterType = Enum.RaycastFilterType.Exclude
+	wallParams.IgnoreWater = true
+	pcall(function() wallParams.RespectCanCollide = true end)
+	local function saVisible(origin, part)
+		local delta = part.Position - origin
+		local ok, hit = pcall(function()
+			return Workspace:Raycast(origin, delta, wallParams)
+		end)
+		if not ok then return true end
+		return hit == nil
+	end
+
+	-- ===== аура цели: спокойная неоновая обводка + настоящие глюк-эффекты =====
+	-- База (всегда видна и не мерцает хаотично): ровная светлая обводка + слабая заливка, цель легко узнать.
+	-- Поверх короткими вспышками (раз в ~0.5-1.5 с по 0.07-0.17 с): RGB-расслоение (голубой и маджента «призраки»
+	-- расходятся в стороны), горизонтальные срывы полос (тиринг), срыв отдельных частей тела вбок, дёрганье и обрыв контура.
+	-- Между вспышками остаётся только едва заметное дрожание RGB-призраков.
+	local BASE = Color3.fromRGB(190, 255, 255)
+	local CY = Color3.fromRGB(0, 255, 255)
+	local MG = Color3.fromRGB(255, 0, 200)
+	local WH = Color3.new(1, 1, 1)
+	local SLICE_COUNT = 4
+	local SLICE_COLORS = { CY, MG, WH }
+	local glitch = { char = nil, root = nil, items = {}, slices = {}, hl = nil, nextTick = 0, nextScan = 0, nextBurst = 0, burstUntil = 0, count = 0 }
+
+	local function rnd(a, b) return a + math.random() * (b - a) end
+
+	local function glitchClear()
+		for _, it in ipairs(glitch.items) do
+			pcall(function() it.sel:Destroy() end)
+			pcall(function() it.a1:Destroy() end)
+			pcall(function() it.a2:Destroy() end)
+		end
+		for _, sl in ipairs(glitch.slices) do
+			pcall(function() sl:Destroy() end)
+		end
+		glitch.items, glitch.slices = {}, {}
+		if glitch.hl then pcall(function() glitch.hl:Destroy() end) end
+		glitch.hl, glitch.char, glitch.root, glitch.count = nil, nil, nil, 0
+	end
+
+	local function glitchParts(char)
+		local list = {}
+		for _, part in ipairs(char:GetDescendants()) do
+			if part:IsA("BasePart") and part.Name ~= "HumanoidRootPart" and part.Transparency < 0.95 then
+				table.insert(list, part)
+			end
+		end
+		return list
+	end
+
+	local function glitchBuild(char)
+		glitchClear()
+		if not glitchFolder then return end
+		glitch.char = char
+		glitch.root = char:FindFirstChild("HumanoidRootPart") or char.PrimaryPart
+		glitch.nextBurst = os.clock() + 0.35
+		glitch.burstUntil = 0
+		local list = glitchParts(char)
+		glitch.count = #list
+		for _, part in ipairs(list) do
+			-- ровный тонкий контур части тела (стабильный цвет)
+			local sel = Instance.new("SelectionBox")
+			sel.Adornee = part
+			sel.LineThickness = 0.025
+			sel.Color3 = BASE
+			sel.SurfaceTransparency = 1
+			sel.Parent = glitchFolder
+
+			-- два RGB-«призрака»: голубой и маджента
+			local a1 = Instance.new("BoxHandleAdornment")
+			a1.Adornee = part
+			a1.AlwaysOnTop = true
+			a1.ZIndex = 2
+			a1.Size = part.Size
+			a1.Color3 = CY
+			a1.Transparency = 0.85
+			a1.Parent = glitchFolder
+
+			local a2 = Instance.new("BoxHandleAdornment")
+			a2.Adornee = part
+			a2.AlwaysOnTop = true
+			a2.ZIndex = 3
+			a2.Size = part.Size
+			a2.Color3 = MG
+			a2.Transparency = 0.85
+			a2.Parent = glitchFolder
+
+			table.insert(glitch.items, { part = part, sel = sel, a1 = a1, a2 = a2, ph = math.random() * 6.28 })
+		end
+		-- горизонтальные полосы-«срывы» (видны только во время вспышки)
+		if glitch.root then
+			for _ = 1, SLICE_COUNT do
+				local sl = Instance.new("BoxHandleAdornment")
+				sl.Adornee = glitch.root
+				sl.AlwaysOnTop = true
+				sl.ZIndex = 4
+				sl.Size = Vector3.new(4, 0.2, 2)
+				sl.Transparency = 0.4
+				sl.Visible = false
+				sl.Parent = glitchFolder
+				table.insert(glitch.slices, sl)
+			end
+		end
+		pcall(function()
+			local hl = Instance.new("Highlight")
+			hl.Adornee = char
+			hl.DepthMode = Enum.HighlightDepthMode.AlwaysOnTop
+			hl.FillColor = CY
+			hl.FillTransparency = 0.85
+			hl.OutlineColor = BASE
+			hl.OutlineTransparency = 0.1
+			hl.Parent = glitchFolder
+			glitch.hl = hl
+		end)
+	end
+
+	local function glitchStep(now)
+		if now < glitch.nextTick then return end
+		-- расписание вспышек: короткая вспышка, потом пауза
+		if now >= glitch.nextBurst and now >= glitch.burstUntil then
+			glitch.burstUntil = now + rnd(0.07, 0.17)
+			glitch.nextBurst = glitch.burstUntil + rnd(0.5, 1.5)
+		end
+		local burst = now < glitch.burstUntil
+		glitch.nextTick = now + (burst and rnd(0.03, 0.055) or 0.06)
+
+		local root = glitch.root
+		local rv = Vector3.xAxis
+		if root and root.Parent then rv = root.CFrame.RightVector end
+		-- сдвиг вдоль «правой» оси персонажа, пересчитанный в локальные координаты части (расслоение идёт в одну сторону для всего тела)
+		local function shift(part, d, y)
+			return CFrame.new(part.CFrame:VectorToObjectSpace(rv * d) + Vector3.new(0, y or 0, 0))
+		end
+
+		if burst then
+			local split = rnd(0.18, 0.4)            -- сила RGB-расслоения
+			local dir = (math.random() < 0.5) and 1 or -1
+			for _, it in ipairs(glitch.items) do
+				local part = it.part
+				local sz = part.Size
+				local pad = Vector3.new(0.04, 0.04, 0.04)
+				it.sel.Transparency = (math.random() < 0.12) and 1 or 0 -- редкий обрыв контура части
+				if math.random() < 0.25 then
+					-- часть тела «срывается»: тонкая полоса уезжает вбок
+					it.a1.Size = Vector3.new(sz.X * 1.1, math.min(rnd(0.08, 0.3), sz.Y), sz.Z * 1.1)
+					it.a1.CFrame = shift(part, dir * rnd(0.25, 0.6), rnd(-sz.Y / 2, sz.Y / 2))
+					it.a2.Size = sz + pad
+					it.a2.CFrame = shift(part, -dir * split * 0.6)
+				else
+					-- RGB-расслоение: голубой и маджента расходятся в разные стороны
+					it.a1.Size = sz + pad
+					it.a1.CFrame = shift(part, dir * split)
+					it.a2.Size = sz + pad
+					it.a2.CFrame = shift(part, -dir * split)
+				end
+				it.a1.Color3 = (math.random() < 0.06) and WH or CY
+				it.a2.Color3 = MG
+				it.a1.Transparency = rnd(0.3, 0.5)
+				it.a2.Transparency = rnd(0.35, 0.55)
+			end
+			-- тиринг: несколько тонких горизонтальных полос поперёк тела, сдвинутых в стороны
+			for _, sl in ipairs(glitch.slices) do
+				if math.random() < 0.7 then
+					sl.Visible = true
+					sl.Size = Vector3.new(rnd(3.2, 5), rnd(0.12, 0.35), rnd(1.6, 2.4))
+					sl.CFrame = CFrame.new(rnd(-0.9, 0.9) * dir, rnd(-3, 2.6), 0)
+					sl.Color3 = SLICE_COLORS[math.random(#SLICE_COLORS)]
+					sl.Transparency = rnd(0.2, 0.5)
+				else
+					sl.Visible = false
+				end
+			end
+			-- общий контур: на миг дёргается цвет или пропадает
+			local hl = glitch.hl
+			if hl then
+				local r = math.random()
+				if r < 0.25 then
+					hl.OutlineTransparency = 1
+				else
+					hl.OutlineTransparency = 0.1
+					hl.OutlineColor = (r < 0.55) and ((math.random() < 0.5) and CY or MG) or BASE
+				end
+				hl.FillTransparency = rnd(0.6, 0.78)
+			end
+		else
+			-- между вспышками: ровная аура, призраки чуть дрожат и почти прозрачны
+			for _, it in ipairs(glitch.items) do
+				local part = it.part
+				local dx = math.sin(now * 5 + it.ph) * 0.05
+				it.sel.Transparency = 0
+				it.a1.Size = part.Size + Vector3.new(0.03, 0.03, 0.03)
+				it.a2.Size = part.Size + Vector3.new(0.03, 0.03, 0.03)
+				it.a1.CFrame = shift(part, dx)
+				it.a2.CFrame = shift(part, -dx)
+				it.a1.Color3, it.a2.Color3 = CY, MG
+				it.a1.Transparency, it.a2.Transparency = 0.85, 0.85
+			end
+			for _, sl in ipairs(glitch.slices) do sl.Visible = false end
+			local hl = glitch.hl
+			if hl then
+				hl.OutlineColor, hl.OutlineTransparency = BASE, 0.1
+				hl.FillColor, hl.FillTransparency = CY, 0.85
+			end
+		end
+	end
+
+	local function glitchUpdate(char)
+		local now = os.clock()
+		if glitch.char ~= char then
+			glitchBuild(char)
+		elseif now >= glitch.nextScan then
+			glitch.nextScan = now + 1
+			local ok, n = pcall(function() return #glitchParts(char) end)
+			if ok and n ~= glitch.count then glitchBuild(char) end
+		end
+		glitchStep(now)
+	end
+
+	local function saUpdate()
+		local cam = Workspace.CurrentCamera
+		if not cam then S.part = nil return end
+		local vp = cam.ViewportSize
+		local cx, cy = vp.X / 2, vp.Y / 2
+		local best, bestD, bv = nil, math.huge, nil -- без ограничения по радиусу: ближайший к центру экрана из видимых
+		if S.on then
+			local origin = cam.CFrame.Position
+			if C.SilentWallCheck then
+				local ignore = {}
+				for _, plr in ipairs(Players:GetPlayers()) do
+					if plr.Character then table.insert(ignore, plr.Character) end
+				end
+				wallParams.FilterDescendantsInstances = ignore
+			end
+			for _, plr in ipairs(Players:GetPlayers()) do
+				if plr ~= player then
+					local part = saTarget(plr)
+					if part then
+						local v, onScreen = cam:WorldToViewportPoint(part.Position)
+						if onScreen and v.Z > 0 then
+							local d = math.sqrt((v.X - cx) ^ 2 + (v.Y - cy) ^ 2)
+							if d <= bestD and (not C.SilentWallCheck or saVisible(origin, part)) then
+								best, bestD, bv = part, d, v
+							end
+						end
+					end
+				end
+			end
+		end
+		if best then
+			local pos = best.Position
+			local s = cam:WorldToScreenPoint(pos)
+			S.part, S.pos, S.cf = best, pos, CFrame.new(pos)
+			S.cam, S.camPos = cam, cam.CFrame.Position
+			if best.Parent then pcall(glitchUpdate, best.Parent) end
+			S.vx, S.vy, S.sx, S.sy = bv.X, bv.Y, s.X, s.Y
+			pcall(function()
+				player:SetAttribute("SandevistanAimPos", pos)
+				player:SetAttribute("SandevistanAimTarget", best.Parent and best.Parent.Name or "")
+			end)
+		else
+			S.part = nil
+			clearAimAttrs()
+			if glitch.char then glitchClear() end
+		end
+		if line and dot then
+			if best then
+				local dx, dy = bv.X - cx, bv.Y - cy
+				line.Visible, dot.Visible = true, true
+				line.Position = UDim2.fromOffset(cx, cy)
+				line.Size = UDim2.fromOffset(math.sqrt(dx * dx + dy * dy), 1)
+				line.Rotation = math.deg(math.atan2(dy, dx))
+				dot.Position = UDim2.fromOffset(bv.X, bv.Y)
+			else
+				line.Visible, dot.Visible = false, false
+			end
+		end
+	end
+
+	-- круг (чёрный) и красная линия до цели
+	local function setOverlay(on)
+		glitchClear()
+		if ringGui then pcall(function() ringGui:Destroy() end) end
+		ringGui, line, dot, glitchFolder = nil, nil, nil, nil
+		if not on then return end
+		pcall(function()
+			local g = Instance.new("ScreenGui")
+			g.Name = "SandevistanSilentRing"
+			g.ResetOnSpawn = false
+			g.IgnoreGuiInset = true
+			g.DisplayOrder = 50
+			g.ZIndexBehavior = Enum.ZIndexBehavior.Sibling
+			local mounted = false
+			for _, p in ipairs(candidates(true)) do
+				local ok = pcall(function() g.Parent = p end)
+				if ok and g.Parent then mounted = true break end
+			end
+			if not mounted then g:Destroy() return end
+
+			line = Instance.new("Frame")
+			line.AnchorPoint = Vector2.new(0, 0.5)
+			line.BackgroundColor3 = BLACK
+			line.BorderSizePixel = 0
+			line.Visible = false
+			line.Active = false
+			pcall(function() line.Interactable = false end)
+			line.Parent = g
+
+			dot = Instance.new("Frame")
+			dot.AnchorPoint = Vector2.new(0.5, 0.5)
+			dot.Size = UDim2.fromOffset(6, 6)
+			dot.BackgroundColor3 = BLACK
+			dot.BorderSizePixel = 0
+			dot.Visible = false
+			dot.Active = false
+			pcall(function() dot.Interactable = false end)
+			dot.Parent = g
+			Instance.new("UICorner", dot).CornerRadius = UDim.new(1, 0)
+
+			glitchFolder = Instance.new("Folder")
+			glitchFolder.Name = "Glitch"
+			glitchFolder.Parent = g
+
+			ringGui = g
+		end)
+	end
+
+	-- хуки (один раз за сессию, читают только общее состояние S)
+	local function installHooks()
+		if S.hooked then return true end
+		if not (hookmetamethod and newcclosure and checkcaller and getnamecallmethod) then return false end
+		local ok = pcall(function()
+			local mouse = player:GetMouse()
+			local ws = Workspace
+			local CoreGuiSvc = game:GetService("CoreGui")
+
+			local function shooting()
+				return next(S.held) ~= nil or os.clock() < S.shotUntil
+			end
+			-- вызов из CoreScripts (камера, Poppercam) не трогаем; обход через .Parent, без методов
+			local function fromCore()
+				local ok2, res = pcall(function()
+					local node = getcallingscript and getcallingscript()
+					for _ = 1, 12 do
+						if not node then return false end
+						if node == CoreGuiSvc or node.Name == "PlayerModule" or node.Name == "RobloxGui" then return true end
+						node = node.Parent
+					end
+					return false
+				end)
+				return ok2 and res
+			end
+			local function restore(m)
+				if setnamecallmethod then pcall(setnamecallmethod, m) end
+			end
+
+			local oldIndex
+			oldIndex = hookmetamethod(game, "__index", newcclosure(function(self, key)
+				if S.on and S.part and self == mouse and not checkcaller() and shooting() then
+					if key == "Hit" then
+						return S.cf
+					elseif key == "Target" then
+						return S.part
+					elseif key == "UnitRay" then
+						return Ray.new(S.camPos, (S.pos - S.camPos).Unit)
+					elseif key == "X" then
+						return S.sx
+					elseif key == "Y" then
+						return S.sy
+					end
+				end
+				return oldIndex(self, key)
+			end))
+
+			local oldNC
+			oldNC = hookmetamethod(game, "__namecall", newcclosure(function(self, ...)
+				local method = getnamecallmethod()
+				if S.on and S.part and not checkcaller() and shooting() then
+					if self == ws then
+						if method == "Raycast" then
+							local o, d = ...
+							if typeof(o) == "Vector3" and typeof(d) == "Vector3" and not fromCore() then
+								local delta = S.pos - o
+								if delta.Magnitude > 0.5 then
+									local args = { ... }
+									args[2] = delta.Unit * math.max(d.Magnitude, delta.Magnitude + 5)
+									restore(method)
+									return oldNC(self, table.unpack(args))
+								end
+							end
+						elseif method == "FindPartOnRay" or method == "FindPartOnRayWithIgnoreList"
+							or method == "FindPartOnRayWithWhitelist" then
+							local r = ...
+							if typeof(r) == "Ray" and not fromCore() then
+								local delta = S.pos - r.Origin
+								if delta.Magnitude > 0.5 then
+									local args = { ... }
+									args[1] = Ray.new(r.Origin, delta.Unit * math.max(r.Direction.Magnitude, delta.Magnitude + 5))
+									restore(method)
+									return oldNC(self, table.unpack(args))
+								end
+							end
+						end
+					elseif self == S.cam then
+						if method == "ScreenPointToRay" and not fromCore() then
+							local _, _, depth = ...
+							restore(method)
+							return oldNC(self, S.sx, S.sy, depth)
+						elseif method == "ViewportPointToRay" and not fromCore() then
+							local _, _, depth = ...
+							restore(method)
+							return oldNC(self, S.vx, S.vy, depth)
+						end
+					elseif self == UIS and method == "GetMouseLocation" and not fromCore() then
+						return Vector2.new(S.vx, S.vy)
+					end
+				end
+				return oldNC(self, ...)
+			end))
+		end)
+		S.hooked = ok
+		return ok
+	end
+
+	-- момент выстрела/броска: ЛКМ, тап, R2
+	local function isFire(i)
+		local t = i.UserInputType
+		return t == Enum.UserInputType.MouseButton1 or t == Enum.UserInputType.Touch
+			or (t == Enum.UserInputType.Gamepad1 and i.KeyCode == Enum.KeyCode.ButtonR2)
+	end
+	track(UIS.InputBegan:Connect(function(i)
+		if isFire(i) then
+			S.held[i] = true
+			S.shotUntil = os.clock() + C.SilentHold
+		end
+	end))
+	track(UIS.InputEnded:Connect(function(i)
+		if S.held[i] then
+			S.held[i] = nil
+			S.shotUntil = os.clock() + C.SilentHold
+		end
+	end))
+
+	toggleSilent = function()
+		if not alive then return end
+		local now = os.clock()
+		if now - lastSilentTap < 0.2 then return end -- защита от двойного срабатывания
+		lastSilentTap = now
+		silentOn = not silentOn
+		S.on = silentOn
+		updateSilentBtn()
+		setOverlay(silentOn)
+		if silentOn then
+			if installHooks() then
+				notify("silent aim on")
+			else
+				notify("silent aim on, but this executor has no hookmetamethod: the target is available in the player attributes SandevistanAimPos / SandevistanAimTarget (for your game's weapon script)")
+			end
+		else
+			S.part = nil
+			clearAimAttrs()
+			notify("silent aim off")
+		end
+	end
+
+	S.cleanup = function()
+		S.on, S.part = false, nil
+		pcall(function() RunService:UnbindFromRenderStep(SA_BIND) end)
+		if ringGui then pcall(function() ringGui:Destroy() end) end
+		ringGui = nil
+	end
+
+	pcall(function() RunService:UnbindFromRenderStep(SA_BIND) end)
+	RunService:BindToRenderStep(SA_BIND, Enum.RenderPriority.Camera.Value + 2, function()
+		if not alive then
+			pcall(function() RunService:UnbindFromRenderStep(SA_BIND) end)
+			return
+		end
+		local ok, err = pcall(saUpdate)
+		if not ok then warn("[Sandevistan] silent aim: " .. tostring(err)) end
+	end)
 end
 
 task.spawn(function()
@@ -5835,7 +6378,7 @@ task.spawn(function()
 	end)
 end)
 
-notify("v44 загружен. Нажми ⚡, чтобы открыть панель: Дрыг (F/N), Под землю (G/M), Бешенство (H/B), Кружение (J/V), Камлок, Невидимость (K/X), Подсветка (T/O), Мультипликация (Y/P). Хаб можно перетаскивать. Для надёжного флинга в своей игре добавь ещё и Sandevistan_FlingServer.txt в ServerScriptService.")
+notify("v44 loaded. Tap ⚡ to open the panel: Shake (F/N), Underground (G/M), Rage (H/B), Orbit (J/V), Cam Lock, Invisible (K/X), Silent aim (L/Z), ESP (T/O), Multiply (Y/P), Multiply ×5, Semicircle ×8. The hub can be dragged. For reliable fling in your own game, also add Sandevistan_FlingServer.txt to ServerScriptService.")
 -- END
 
 end
