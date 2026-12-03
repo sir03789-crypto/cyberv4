@@ -1636,15 +1636,20 @@ do
 		return hit == nil
 	end
 
-	-- ===== киберпанк-обводка цели: глюк на КАЖДОЙ части тела =====
-	-- неоновый контур + хроматические «призраки» (голубой/маджента) со сдвигами, мерцание, горизонтальные «срезы»,
-	-- периодические всплески (burst). Видно сквозь всё (AlwaysOnTop).
-	local PALETTE = {
-		Color3.fromRGB(0, 255, 255), Color3.fromRGB(255, 0, 200), Color3.fromRGB(255, 255, 0),
-		Color3.fromRGB(255, 30, 60), Color3.fromRGB(120, 255, 0), Color3.new(1, 1, 1),
-	}
-	local CY, MG = PALETTE[1], PALETTE[2]
-	local glitch = { char = nil, items = {}, hl = nil, nextTick = 0, nextScan = 0, burstUntil = 0, count = 0 }
+	-- ===== аура цели: спокойная неоновая обводка + настоящие глюк-эффекты =====
+	-- База (всегда видна и не мерцает хаотично): ровная светлая обводка + слабая заливка, цель легко узнать.
+	-- Поверх короткими вспышками (раз в ~0.5-1.5 с по 0.07-0.17 с): RGB-расслоение (голубой и маджента «призраки»
+	-- расходятся в стороны), горизонтальные срывы полос (тиринг), срыв отдельных частей тела вбок, дёрганье и обрыв контура.
+	-- Между вспышками остаётся только едва заметное дрожание RGB-призраков.
+	local BASE = Color3.fromRGB(190, 255, 255)
+	local CY = Color3.fromRGB(0, 255, 255)
+	local MG = Color3.fromRGB(255, 0, 200)
+	local WH = Color3.new(1, 1, 1)
+	local SLICE_COUNT = 4
+	local SLICE_COLORS = { CY, MG, WH }
+	local glitch = { char = nil, root = nil, items = {}, slices = {}, hl = nil, nextTick = 0, nextScan = 0, nextBurst = 0, burstUntil = 0, count = 0 }
+
+	local function rnd(a, b) return a + math.random() * (b - a) end
 
 	local function glitchClear()
 		for _, it in ipairs(glitch.items) do
@@ -1652,9 +1657,12 @@ do
 			pcall(function() it.a1:Destroy() end)
 			pcall(function() it.a2:Destroy() end)
 		end
-		glitch.items = {}
+		for _, sl in ipairs(glitch.slices) do
+			pcall(function() sl:Destroy() end)
+		end
+		glitch.items, glitch.slices = {}, {}
 		if glitch.hl then pcall(function() glitch.hl:Destroy() end) end
-		glitch.hl, glitch.char, glitch.count = nil, nil, 0
+		glitch.hl, glitch.char, glitch.root, glitch.count = nil, nil, nil, 0
 	end
 
 	local function glitchParts(char)
@@ -1671,24 +1679,28 @@ do
 		glitchClear()
 		if not glitchFolder then return end
 		glitch.char = char
+		glitch.root = char:FindFirstChild("HumanoidRootPart") or char.PrimaryPart
+		glitch.nextBurst = os.clock() + 0.35
+		glitch.burstUntil = 0
 		local list = glitchParts(char)
 		glitch.count = #list
 		for _, part in ipairs(list) do
+			-- ровный тонкий контур части тела (стабильный цвет)
 			local sel = Instance.new("SelectionBox")
 			sel.Adornee = part
-			sel.LineThickness = 0.03
-			sel.Color3 = CY
-			sel.SurfaceColor3 = CY
-			sel.SurfaceTransparency = 0.7
+			sel.LineThickness = 0.025
+			sel.Color3 = BASE
+			sel.SurfaceTransparency = 1
 			sel.Parent = glitchFolder
 
+			-- два RGB-«призрака»: голубой и маджента
 			local a1 = Instance.new("BoxHandleAdornment")
 			a1.Adornee = part
 			a1.AlwaysOnTop = true
 			a1.ZIndex = 2
 			a1.Size = part.Size
 			a1.Color3 = CY
-			a1.Transparency = 0.3
+			a1.Transparency = 0.85
 			a1.Parent = glitchFolder
 
 			local a2 = Instance.new("BoxHandleAdornment")
@@ -1697,74 +1709,125 @@ do
 			a2.ZIndex = 3
 			a2.Size = part.Size
 			a2.Color3 = MG
-			a2.Transparency = 0.3
+			a2.Transparency = 0.85
 			a2.Parent = glitchFolder
 
-			table.insert(glitch.items, { part = part, sel = sel, a1 = a1, a2 = a2 })
+			table.insert(glitch.items, { part = part, sel = sel, a1 = a1, a2 = a2, ph = math.random() * 6.28 })
+		end
+		-- горизонтальные полосы-«срывы» (видны только во время вспышки)
+		if glitch.root then
+			for _ = 1, SLICE_COUNT do
+				local sl = Instance.new("BoxHandleAdornment")
+				sl.Adornee = glitch.root
+				sl.AlwaysOnTop = true
+				sl.ZIndex = 4
+				sl.Size = Vector3.new(4, 0.2, 2)
+				sl.Transparency = 0.4
+				sl.Visible = false
+				sl.Parent = glitchFolder
+				table.insert(glitch.slices, sl)
+			end
 		end
 		pcall(function()
 			local hl = Instance.new("Highlight")
 			hl.Adornee = char
 			hl.DepthMode = Enum.HighlightDepthMode.AlwaysOnTop
-			hl.FillColor = MG
-			hl.FillTransparency = 0.55
-			hl.OutlineColor = CY
-			hl.OutlineTransparency = 0
+			hl.FillColor = CY
+			hl.FillTransparency = 0.85
+			hl.OutlineColor = BASE
+			hl.OutlineTransparency = 0.1
 			hl.Parent = glitchFolder
 			glitch.hl = hl
 		end)
 	end
 
-	local function rnd(a, b) return a + math.random() * (b - a) end
-
 	local function glitchStep(now)
 		if now < glitch.nextTick then return end
-		glitch.nextTick = now + rnd(0.02, 0.06)
-		if now >= glitch.burstUntil and math.random() < 0.15 then
-			glitch.burstUntil = now + rnd(0.05, 0.14)
+		-- расписание вспышек: короткая вспышка, потом пауза
+		if now >= glitch.nextBurst and now >= glitch.burstUntil then
+			glitch.burstUntil = now + rnd(0.07, 0.17)
+			glitch.nextBurst = glitch.burstUntil + rnd(0.5, 1.5)
 		end
 		local burst = now < glitch.burstUntil
-		local off = burst and 0.35 or 0.12 -- глюки МАЛЕНЬКИЕ: сдвиги в доли stud
-		for _, it in ipairs(glitch.items) do
-			local part = it.part
-			local sz = part.Size
-			local c = PALETTE[math.random(#PALETTE)]
-			it.sel.Color3 = c
-			it.sel.SurfaceColor3 = c
-			it.sel.LineThickness = rnd(0.02, burst and 0.06 or 0.04)
-			it.sel.Transparency = (math.random() < 0.1) and 1 or 0
+		glitch.nextTick = now + (burst and rnd(0.03, 0.055) or 0.06)
 
-			local grow = rnd(0.02, burst and 0.14 or 0.07)
-			local ox, oy, oz = rnd(-off, off), rnd(-off, off) * 0.4, rnd(-off, off)
-			if math.random() < (burst and 0.35 or 0.12) then
-				-- маленький тонкий горизонтальный «срез»
-				it.a1.Size = Vector3.new(sz.X * rnd(1.05, 1.5), rnd(0.03, 0.09), sz.Z * rnd(1.05, 1.3))
-				it.a1.CFrame = CFrame.new(rnd(-0.25, 0.25), rnd(-sz.Y / 2, sz.Y / 2), 0)
-			else
-				it.a1.Size = sz + Vector3.new(grow, grow, grow)
-				it.a1.CFrame = CFrame.new(ox, oy, oz)
-			end
-			it.a2.Size = sz + Vector3.new(grow, grow, grow) * rnd(0.5, 1.2)
-			it.a2.CFrame = CFrame.new(-ox, -oy, -oz)
-			it.a1.Color3 = (math.random() < 0.3) and PALETTE[math.random(#PALETTE)] or CY
-			it.a2.Color3 = (math.random() < 0.3) and PALETTE[math.random(#PALETTE)] or MG
-			-- ярко: почти не прозрачные
-			it.a1.Transparency = (math.random() < 0.15) and 1 or rnd(0.1, 0.4)
-			it.a2.Transparency = (math.random() < 0.15) and 1 or rnd(0.1, 0.4)
+		local root = glitch.root
+		local rv = Vector3.xAxis
+		if root and root.Parent then rv = root.CFrame.RightVector end
+		-- сдвиг вдоль «правой» оси персонажа, пересчитанный в локальные координаты части (расслоение идёт в одну сторону для всего тела)
+		local function shift(part, d, y)
+			return CFrame.new(part.CFrame:VectorToObjectSpace(rv * d) + Vector3.new(0, y or 0, 0))
 		end
-		-- подсветка-обводка цели: резко «ломается» — мгновенная смена цвета, мигание и обрывы
-		local hl = glitch.hl
-		if hl then
-			if math.random() < 0.7 then
-				glitch.hlColor = PALETTE[math.random(#PALETTE)]
+
+		if burst then
+			local split = rnd(0.18, 0.4)            -- сила RGB-расслоения
+			local dir = (math.random() < 0.5) and 1 or -1
+			for _, it in ipairs(glitch.items) do
+				local part = it.part
+				local sz = part.Size
+				local pad = Vector3.new(0.04, 0.04, 0.04)
+				it.sel.Transparency = (math.random() < 0.12) and 1 or 0 -- редкий обрыв контура части
+				if math.random() < 0.25 then
+					-- часть тела «срывается»: тонкая полоса уезжает вбок
+					it.a1.Size = Vector3.new(sz.X * 1.1, math.min(rnd(0.08, 0.3), sz.Y), sz.Z * 1.1)
+					it.a1.CFrame = shift(part, dir * rnd(0.25, 0.6), rnd(-sz.Y / 2, sz.Y / 2))
+					it.a2.Size = sz + pad
+					it.a2.CFrame = shift(part, -dir * split * 0.6)
+				else
+					-- RGB-расслоение: голубой и маджента расходятся в разные стороны
+					it.a1.Size = sz + pad
+					it.a1.CFrame = shift(part, dir * split)
+					it.a2.Size = sz + pad
+					it.a2.CFrame = shift(part, -dir * split)
+				end
+				it.a1.Color3 = (math.random() < 0.06) and WH or CY
+				it.a2.Color3 = MG
+				it.a1.Transparency = rnd(0.3, 0.5)
+				it.a2.Transparency = rnd(0.35, 0.55)
 			end
-			hl.OutlineColor = glitch.hlColor or CY
-			local fc = PALETTE[math.random(#PALETTE)]
-			if fc == hl.OutlineColor then fc = MG end
-			hl.FillColor = fc
-			hl.FillTransparency = (math.random() < 0.25) and 0.25 or rnd(0.45, 0.75)
-			local r = math.random()
-			hl.OutlineTransparency = (r < 0.12) and 1 or ((r < 0.3) and 0.6 or 0)
+			-- тиринг: несколько тонких горизонтальных полос поперёк тела, сдвинутых в стороны
+			for _, sl in ipairs(glitch.slices) do
+				if math.random() < 0.7 then
+					sl.Visible = true
+					sl.Size = Vector3.new(rnd(3.2, 5), rnd(0.12, 0.35), rnd(1.6, 2.4))
+					sl.CFrame = CFrame.new(rnd(-0.9, 0.9) * dir, rnd(-3, 2.6), 0)
+					sl.Color3 = SLICE_COLORS[math.random(#SLICE_COLORS)]
+					sl.Transparency = rnd(0.2, 0.5)
+				else
+					sl.Visible = false
+				end
+			end
+			-- общий контур: на миг дёргается цвет или пропадает
+			local hl = glitch.hl
+			if hl then
+				local r = math.random()
+				if r < 0.25 then
+					hl.OutlineTransparency = 1
+				else
+					hl.OutlineTransparency = 0.1
+					hl.OutlineColor = (r < 0.55) and ((math.random() < 0.5) and CY or MG) or BASE
+				end
+				hl.FillTransparency = rnd(0.6, 0.78)
+			end
+		else
+			-- между вспышками: ровная аура, призраки чуть дрожат и почти прозрачны
+			for _, it in ipairs(glitch.items) do
+				local part = it.part
+				local dx = math.sin(now * 5 + it.ph) * 0.05
+				it.sel.Transparency = 0
+				it.a1.Size = part.Size + Vector3.new(0.03, 0.03, 0.03)
+				it.a2.Size = part.Size + Vector3.new(0.03, 0.03, 0.03)
+				it.a1.CFrame = shift(part, dx)
+				it.a2.CFrame = shift(part, -dx)
+				it.a1.Color3, it.a2.Color3 = CY, MG
+				it.a1.Transparency, it.a2.Transparency = 0.85, 0.85
+			end
+			for _, sl in ipairs(glitch.slices) do sl.Visible = false end
+			local hl = glitch.hl
+			if hl then
+				hl.OutlineColor, hl.OutlineTransparency = BASE, 0.1
+				hl.FillColor, hl.FillTransparency = CY, 0.85
+			end
 		end
 	end
 
@@ -2265,6 +2328,7 @@ local C = {
 	MultiCurve = 1,          -- 1 = край дуги чуть выдвинут вперёд, -1 = назад, 0 = строго в линию
 	MultiWander = 0.35,      -- радианы (~20°): насколько каждая копия «ходит» вокруг центра в стороны, дистанция остаётся MultiDist
 	MultiWanderSpeed = 1.6,  -- как быстро копии ходят (рад/с); у левой и правой скорость чуть разная
+	MultiSemiRadius = 8,     -- режим ×8: радиус полукруга (studs), 8 копий по дуге спереди от центра
 	MultiJitter = 0.15,      -- studs: на сколько позиция меняется случайно каждый раз (эффект теневого клона)
 	FlingReturnTime = 0, -- сек: возврат теперь МГНОВЕННЫЙ (не используется)
 	FlingAttachSound = 72245930993978, -- звук при успешном зацеплении игрока
@@ -2345,7 +2409,7 @@ local panels = {} -- обе части панели (список Frame)
 local camlockOn, stopCamlock = false, nil
 local stopInvis, toggleInvis, toggleEsp, stopEsp, toggleMulti, stopMulti
 local espOn = false
-local multi = { applied = Vector3.zero, char = nil } -- мультипликация: смещение тела, добавленное на этот кадр
+local multi = { applied = Vector3.zero, char = nil, mode = 3 } -- мультипликация: смещение тела, добавленное на этот кадр
 local multiRemove -- мгновенно убирает смещение мультипликации
 local invis = { on = false, applied = Vector3.zero, char = nil, binds = {}, conns = {}, lastWind = 0, lastScreen = 0 }
 local activeMode = 1
@@ -2516,7 +2580,7 @@ end
 -- таскаются за верхнюю полоску или за фон между кнопками
 local panelPos = {} -- [номер части] = Vector2 (пиксели); при первом открытии ставятся рядом с хабом
 local function panelW()
-	return math.max(210, math.floor((screenSize().X - PANEL_MARGIN * 2) * 7 / 8)) -- было 8/8, теперь на 1 кнопку уже
+	return math.max(210, math.floor(screenSize().X - PANEL_MARGIN * 2)) -- 10 кнопок в ряд, все одного размера
 end
 local function clampPanel(p)
 	local sc = screenSize()
@@ -2870,7 +2934,9 @@ local function updateEspBtn()
 end
 
 local function updateMultiBtn()
-	paintRow(button10, stroke10, multiOn)
+	paintRow(button10, stroke10, multiOn and multi.mode == 3)
+	paintRow(multi.b5, multi.s5, multiOn and multi.mode == 5)
+	paintRow(multi.b8, multi.s8, multiOn and multi.mode == 8)
 end
 
 local function targetPart(plr)
@@ -3114,7 +3180,7 @@ local function buildUI(preferHidden)
 		pad.PaddingLeft, pad.PaddingRight = UDim.new(0, 5), UDim.new(0, 5)
 		pad.Parent = content
 		local grid = Instance.new("UIGridLayout")
-		grid.CellSize = UDim2.new(1 / 8, -4, 1, 0) -- 8 кнопок в один ряд на всю ширину панели
+		grid.CellSize = UDim2.new(1 / 10, -4, 1, 0) -- 10 кнопок в один ряд на всю ширину панели
 		grid.CellPadding = UDim2.fromOffset(4, 0)
 		grid.FillDirection = Enum.FillDirection.Horizontal
 		grid.SortOrder = Enum.SortOrder.LayoutOrder
@@ -3195,7 +3261,9 @@ local function buildUI(preferHidden)
 	button3, stroke3 = mkRow(row, "SandevistanCamlock", "Камлок", 5, function() toggleCamlock() end)
 	button6, stroke6 = mkRow(row, "SandevistanInvis", "Невидимость", 6, function() if toggleInvis then toggleInvis() end end)
 	button9, stroke9 = mkRow(row, "SandevistanESP", "Подсветка", 8, function() if toggleEsp then toggleEsp() end end)
-	button10, stroke10 = mkRow(row, "SandevistanMulti", "Мультипликация", 9, function() if toggleMulti then toggleMulti() end end)
+	button10, stroke10 = mkRow(row, "SandevistanMulti", "Мультипликация", 9, function() if toggleMulti then toggleMulti(3) end end)
+	multi.b5, multi.s5 = mkRow(row, "SandevistanMulti5", "Мульт ×5", 10, function() if toggleMulti then toggleMulti(5) end end)
+	multi.b8, multi.s8 = mkRow(row, "SandevistanMulti8", "Полукруг ×8", 11, function() if toggleMulti then toggleMulti(8) end end)
 	applyPanelTint()
 	setActive(active)
 	updateCamBtn()
@@ -5633,7 +5701,11 @@ end
 do
 	local mu = { lastTap = 0, phR = 0, phH = 0, conns = {}, wph = { math.random() * 6.28, math.random() * 6.28 } }
 	-- слоты: -1 слева, 0 центр, 1 справа. Порядок: левая, правая, центр (каждый прыжок максимально далёкий)
-	local PATTERN = { -1, 1, 0 }
+	local PATTERNS = {
+		[3] = { -1, 1, 0 },
+		[5] = { -2, 2, -1, 1, 0 },
+		[8] = { 1, 8, 2, 7, 3, 6, 4, 5, 0 }, -- номера точек полукруга 1..8 (прыгаем через одну), 0 = центр
+	}
 
 	multiRemove = function()
 		local off = multi.applied
@@ -5654,8 +5726,9 @@ do
 		local rt = ch and ch:FindFirstChild("HumanoidRootPart")
 		local hm = ch and ch:FindFirstChildWhichIsA("Humanoid")
 		if not rt or not hm or hm.Health <= 0 or hm.Sit then return end
-		mu[phKey] = mu[phKey] % #PATTERN + 1
-		local side = PATTERN[mu[phKey]]
+		local pat = PATTERNS[multi.mode] or PATTERNS[3]
+		mu[phKey] = mu[phKey] % #pat + 1
+		local side = pat[mu[phKey]]
 		if side == 0 then return end
 		local cf = rt.CFrame
 		local rv, lv = cf.RightVector, cf.LookVector
@@ -5663,12 +5736,21 @@ do
 		local look = Vector3.new(lv.X, 0, lv.Z)
 		if right.Magnitude < 0.01 or look.Magnitude < 0.01 then return end
 		-- точка на дуге радиуса R: длина дуги от центра = side * MultiDist (при большом R почти прямая линия)
-		local R = math.max(C.MultiRadius, 0.5)
-		local th = side * C.MultiDist / R
-		local off = right.Unit * (R * math.sin(th)) + look.Unit * (C.MultiCurve * R * (1 - math.cos(th)))
+		local off
+		if multi.mode == 8 then
+			-- 8 копий на полукруге спереди: углы от -90° до +90° с равным шагом
+			local Rs = math.max(C.MultiSemiRadius, 0.5)
+			local a = math.rad(-90 + (side - 1) * 180 / 7)
+			off = right.Unit * (Rs * math.sin(a)) + look.Unit * (Rs * math.cos(a))
+		else
+			local R = math.max(C.MultiRadius, 0.5)
+			local th = side * C.MultiDist / R
+			off = right.Unit * (R * math.sin(th)) + look.Unit * (C.MultiCurve * R * (1 - math.cos(th)))
+		end
 		-- копия ходит вокруг центра в стороны (поворот смещения: дистанция не меняется), левая и правая по-разному
 		local t = os.clock()
-		local idx = (side < 0) and 1 or 2
+		local idx
+		if multi.mode == 8 then idx = (side <= 4) and 1 or 2 else idx = (side < 0) and 1 or 2 end
 		local ang = C.MultiWander * math.sin(t * C.MultiWanderSpeed * (idx == 1 and 1 or 1.37) + mu.wph[idx])
 			+ (math.random() - 0.5) * 0.06 -- крошечная случайная добавка к углу
 		off = CFrame.Angles(0, ang, 0):VectorToWorldSpace(off)
@@ -5693,7 +5775,8 @@ do
 		if was and not quiet then notify("мультипликация выключена") end
 	end
 
-	local function startMulti()
+	local function startMulti(mode)
+		multi.mode = mode or 3
 		multiOn = true
 		mu.phR, mu.phH = 0, 0
 		-- перед физикой: убрать смещение (физика и стены его не видят)
@@ -5712,15 +5795,30 @@ do
 			RunService:BindToRenderStep("SandevistanMultiB", Enum.RenderPriority.Last.Value, function() pcall(apply, "phR") end)
 		end)
 		updateMultiBtn()
-		notify("мультипликация включена: 3 тела, дистанция " .. tostring(C.MultiDist) .. " studs")
+		if multi.mode == 8 then
+			notify("мультипликация включена: 8 копий в полукруге, радиус " .. tostring(C.MultiSemiRadius) .. " studs")
+		else
+			notify("мультипликация включена: " .. tostring(multi.mode) .. " тел, дистанция " .. tostring(C.MultiDist) .. " studs")
+		end
 	end
 
-	toggleMulti = function()
+	toggleMulti = function(mode)
+		mode = mode or 3
 		if not alive then return end
 		local now = os.clock()
 		if now - mu.lastTap < 0.2 then return end -- защита от двойного срабатывания
 		mu.lastTap = now
-		if multiOn then stopMulti(false) else startMulti() end
+		if multiOn and multi.mode == mode then
+			stopMulti(false)
+		elseif multiOn then
+			-- переключение между режимами 3 / 5 / 8 без выключения
+			multi.mode = mode
+			mu.phR, mu.phH = 0, 0
+			updateMultiBtn()
+			notify(mode == 8 and "мультипликация: 8 копий в полукруге" or ("мультипликация: " .. tostring(mode) .. " тел"))
+		else
+			startMulti(mode)
+		end
 	end
 end
 
